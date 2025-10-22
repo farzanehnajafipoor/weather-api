@@ -60,6 +60,9 @@ DATABASE_URL=postgres://postgres:password@localhost:5432/weatherdb
 OPENWEATHER_API_KEY=e35e3ae5b5054350b86dd9c5bbc1655c
 JWT_SECRET=your_jwt_secret
 REDIS_URL=redis://localhost:6379
+POSTGRES_USER=postgres
+POSTGRES_PASSWORD=password
+POSTGRES_DB=weatherdb
 ```
 ### 4. Run PostgreSQL (locally or via Docker)
 If you have Docker installed, you can spin up the environment:
@@ -113,7 +116,7 @@ The API uses JWT-based authentication. Users can sign up to create an account an
 
 ### Example Request
 ```bash
-POST /auth/login
+POST /auth/signin
 Content-Type: application/json
 
 {
@@ -147,7 +150,7 @@ Example header:
 ```bash
 Authorization: Bearer <token>
 ```
-You can issue a token by logging in through the /auth/login endpoint.
+You can issue a token by logging in through the /auth/signin endpoint.
 
 ⚡ Caching
 The app uses Redis to cache API responses from OpenWeatherMap for 5 minutes to reduce API calls and handle rate limits.
