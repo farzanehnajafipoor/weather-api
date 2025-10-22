@@ -1,0 +1,12 @@
+import 'reflect-metadata';
+import { DataSource } from 'typeorm';
+import { Weather } from './entities/Weather';
+import { config } from './config';
+
+export const AppDataSource = new DataSource({
+  type: 'postgres',
+  url: config.databaseUrl,
+  synchronize: true,
+  logging: false,
+  entities: [Weather],
+});
