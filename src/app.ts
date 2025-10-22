@@ -1,0 +1,26 @@
+import express from 'express';
+import bodyParser from 'body-parser';
+import swaggerUi from 'swagger-ui-express';
+import swaggerJsdoc from 'swagger-jsdoc';
+import weatherRouter from './routes/weather';
+import { errorHandler, notFound } from './middlewares/errorHandlers';
+
+const app = express();
+
+app.use(bodyParser.json());
+
+app.use('/weather', weatherRouter);
+
+const specs = swaggerJsdoc({
+  definition: {
+    openapi: '3.0.0',
+    info: { title: 'Weather API', version: '1.0.0' }
+  },
+  apis: ['./src/routes/*.ts'],
+});
+app.use('/docs', swaggerUi.serve, swaggerUi.setup(specs));
+
+app.use(notFound);
+app.use(errorHandler);
+
+export default app;
