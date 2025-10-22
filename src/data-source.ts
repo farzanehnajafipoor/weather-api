@@ -1,6 +1,7 @@
 import 'reflect-metadata';
 import { DataSource } from 'typeorm';
 import { Weather } from './entities/Weather';
+import { User } from './entities/User';
 import { config } from './config';
 
 export const AppDataSource = new DataSource({
@@ -8,5 +9,5 @@ export const AppDataSource = new DataSource({
   url: config.databaseUrl,
   synchronize: true,
   logging: false,
-  entities: [Weather],
+  entities: [Weather,User],
 });

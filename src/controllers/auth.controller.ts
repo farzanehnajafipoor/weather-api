@@ -4,14 +4,14 @@ import bcrypt from 'bcrypt';
 import { AppDataSource } from '../data-source';
 import { User } from '../entities/User';
 import { config } from '../config';
-import { LoginDTO } from '../dtos/login.dto';
+import { RegisterDTO } from '../dtos/register.dto';
 import { plainToClass } from 'class-transformer';
 import { validateOrReject } from 'class-validator';
 
 export class AuthController {
-  static async login(req: Request, res: Response, next: NextFunction) {
+  static async signin(req: Request, res: Response, next: NextFunction) {
     try {
-      const dto = plainToClass(LoginDTO, req.body);
+      const dto = plainToClass(RegisterDTO, req.body);
       await validateOrReject(dto);
 
       const userRepository = AppDataSource.getRepository(User);
@@ -33,6 +33,33 @@ export class AuthController {
       );
 
       res.json({ token });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  static async signup(req: Request, res: Response, next: NextFunction) {
+    try {
+      const dto = plainToClass(RegisterDTO, req.body);
+      await validateOrReject(dto);
+
+      const userRepository = AppDataSource.getRepository(User);
+
+      const existingUser = await userRepository.findOneBy({ username: dto.username });
+      if (existingUser) {
+        return res.status(400).json({ errors: ['Username already exists'] });
+      }
+
+      const hashedPassword = await bcrypt.hash(dto.password, 10);
+
+      const user = userRepository.create({
+        username: dto.username,
+        password: hashedPassword,
+      });
+
+      const savedUser = await userRepository.save(user);
+
+      res.status(201).json({ id: savedUser.id, username: savedUser.username });
     } catch (err) {
       next(err);
     }
