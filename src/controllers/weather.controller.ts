@@ -80,6 +80,7 @@ export class WeatherController {
         // Validation failed (invalid UUID)
         return res.status(404).json({ message: "Invalid Id" });
       }
+
       const updated = await weatherService.updateWeather(
         req.params.id,
         req.body
