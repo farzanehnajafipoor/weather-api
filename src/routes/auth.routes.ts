@@ -27,9 +27,9 @@ const router = Router();
 
 /**
  * @openapi
- * /auth/login:
+ * /auth/signin:
  *   post:
- *     summary: Login a user and return a JWT token
+ *     summary: signin a user and return a JWT token
  *     tags:
  *       - Auth
  *     requestBody:
