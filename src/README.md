@@ -13,10 +13,10 @@ It fetches current weather data for cities, stores it in a database, and exposes
 - ✅ Input validation via `class-validator` and `class-transformer`  
 - ⚠️ Comprehensive error handling (validation, API, and server errors)  
 - 📘 API documentation with Swagger UI  
-- 🔐 (Bonus) JWT authentication support  
-- 🧪 (Bonus) Jest + Supertest integration tests  
-- 🐳 (Bonus) Docker & Docker Compose for easy setup  
-- ⚡ (Bonus) Redis caching for weather data  
+- 🔐 JWT authentication support  
+- 🧪 Jest + Supertest integration tests  
+- 🐳 Docker & Docker Compose for easy setup  
+- ⚡ Redis caching for weather data  
 
 ---
 
@@ -41,7 +41,7 @@ It fetches current weather data for cities, stores it in a database, and exposes
 
 ### 1. Clone Repository
 ```bash
-git clone https://github.com/yourusername/weather-api.git
+git clone https://github.com/farzanehnajafipoor/weather-api
 cd weather-api
 ```
 ### 2. Install Dependencies
@@ -57,7 +57,7 @@ Edit .env and fill in the required values:
 ```bash
 PORT=3000
 DATABASE_URL=postgres://postgres:password@localhost:5432/weatherdb
-OPENWEATHER_API_KEY=your_openweathermap_api_key
+OPENWEATHER_API_KEY=e35e3ae5b5054350b86dd9c5bbc1655c
 JWT_SECRET=your_jwt_secret
 REDIS_URL=redis://localhost:6379
 ```
@@ -76,15 +76,15 @@ npm run dev
 ```
 The API will start at http://localhost:3000
 
-📚 API Endpoints
-Weather Routes
-Method	Endpoint	Description
-GET	/weather	Retrieve all weather records
-GET	/weather/:id	Retrieve a weather record by ID
-POST	/weather	Fetch current weather from OpenWeatherMap and store it
-PUT	/weather/:id	Update an existing record
-DELETE	/weather/:id	Delete a record
-GET	/weather/latest/:cityName	Retrieve the most recent record for a city
+📚 API Endpoints – Weather Routes
+| Method || Endpoint || Description |
+|--------||---------||-------------|
+| GET || /weather || Retrieve all stored weather records. |
+| GET || /weather/:id || Retrieve a specific weather record by its ID. |
+| POST || /weather || Fetch the current weather for a specified city from OpenWeatherMap and store it in the database. |
+| PUT || /weather/:id || Update an existing weather record in the database. |
+| DELETE || /weather/:id || Delete a weather record from the database. |
+| GET || /weather/latest/:cityName || Retrieve the most recent weather record for a specified city. |
 
 ### Example Request
 ```bash
@@ -107,6 +107,27 @@ curl -X POST http://localhost:3000/weather \
   "updatedAt": "2025-10-22T12:30:00.000Z"
 }
 ```
+
+📚 API Endpoints – Authentication Routes
+The API uses JWT-based authentication. Users can sign up to create an account and sign in to receive a JSON Web Token (JWT) for accessing protected routes.
+
+### Example Request
+```bash
+POST /auth/login
+Content-Type: application/json
+
+{
+  "username": "john_doe",
+  "password": "securepassword"
+}
+```
+### Example Response
+```bash
+{
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+}
+```
+
 🧪 Running Tests
 ```bash
 npm run test
@@ -120,7 +141,7 @@ docker-compose up --build
 ```
 Then open: http://localhost:3000/docs
 
-🔐 Authentication (Bonus)
+🔐 Authentication
 Certain routes (e.g., POST/PUT/DELETE) can be protected with JWT.
 Example header:
 ```bash
@@ -130,13 +151,6 @@ You can issue a token by logging in through the /auth/login endpoint.
 
 ⚡ Caching
 The app uses Redis to cache API responses from OpenWeatherMap for 5 minutes to reduce API calls and handle rate limits.
-
-🧰 Useful Commands
-Command	Description
-npm run dev	Run in dev mode with auto-reload
-npm run build	Compile TypeScript to JavaScript
-npm start	Run the compiled app
-npm test	Run test suite
 
 🧾 Swagger Documentation
 Interactive API docs are available at:
