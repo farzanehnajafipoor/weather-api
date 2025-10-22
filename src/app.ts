@@ -9,6 +9,7 @@ import { errorHandler, notFound } from './middlewares/errorHandlers';
 const app = express();
 
 app.use(bodyParser.json());
+app.use(bodyParser.urlencoded({ extended: true }));
 
 app.use('/weather', weatherRouter);
 app.use('/auth', authRouter);
