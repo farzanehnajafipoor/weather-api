@@ -2,7 +2,8 @@ import express from 'express';
 import bodyParser from 'body-parser';
 import swaggerUi from 'swagger-ui-express';
 import swaggerJsdoc from 'swagger-jsdoc';
-import weatherRouter from './routes/weather';
+import weatherRouter from './routes/weather.routes';
+import authRouter from './routes/auth.routes';
 import { errorHandler, notFound } from './middlewares/errorHandlers';
 
 const app = express();
@@ -10,6 +11,7 @@ const app = express();
 app.use(bodyParser.json());
 
 app.use('/weather', weatherRouter);
+app.use('/auth', authRouter);
 
 const specs = swaggerJsdoc({
   definition: {
