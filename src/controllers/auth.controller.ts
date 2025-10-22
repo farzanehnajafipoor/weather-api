@@ -1,4 +1,4 @@
-import { Request, Response } from 'express';
+import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
 import bcrypt from 'bcrypt';
 import { AppDataSource } from '../data-source';
@@ -9,7 +9,7 @@ import { plainToClass } from 'class-transformer';
 import { validateOrReject } from 'class-validator';
 
 export class AuthController {
-  static async login(req: Request, res: Response) {
+  static async login(req: Request, res: Response, next: NextFunction) {
     try {
       const dto = plainToClass(LoginDTO, req.body);
       await validateOrReject(dto);
@@ -34,8 +34,7 @@ export class AuthController {
 
       res.json({ token });
     } catch (err) {
-      console.error(err);
-      res.status(500).json({ message: 'Server error' });
+      next(err);
     }
   }
 }

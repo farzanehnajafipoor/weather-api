@@ -63,6 +63,28 @@ router.get('/:id', WeatherController.getById);
 
 /**
  * @openapi
+ * components:
+ *   schemas:
+ *     CreateWeatherDTO:
+ *       type: object
+ *       required:
+ *         - cityName
+ *         - country
+ *       properties:
+ *         cityName:
+ *           type: string
+ *           minLength: 2
+ *           maxLength: 100
+ *           example: London
+ *         country:
+ *           type: string
+ *           minLength: 2
+ *           maxLength: 50
+ *           example: UK
+ */
+
+/**
+ * @openapi
  * /weather:
  *   post:
  *     summary: Fetch current weather data from OpenWeatherMap and store it
@@ -79,11 +101,50 @@ router.get('/:id', WeatherController.getById);
  *     responses:
  *       201:
  *         description: Created weather record
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 id:
+ *                   type: string
+ *                   example: 64f3c8f0b6e7a123456789ab
+ *                 cityName:
+ *                   type: string
+ *                   example: London
+ *                 country:
+ *                   type: string
+ *                   example: UK
+ *                 temperature:
+ *                   type: number
+ *                   example: 21.5
+ *                 description:
+ *                   type: string
+ *                   example: Clear sky
  *       400:
  *         description: Invalid request
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 errors:
+ *                   type: array
+ *                   items:
+ *                     type: string
+ *                   example: ["cityName must be longer than or equal to 2 characters"]
  *       401:
  *         description: Unauthorized
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: Unauthorized
  */
+
 router.post('/', auth, WeatherController.create);
 
 /**
