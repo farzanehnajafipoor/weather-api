@@ -3,6 +3,7 @@ import * as weatherService from '../services/weatherService';
 import { validateOrReject } from 'class-validator';
 import { plainToClass } from 'class-transformer';
 import { CreateWeatherDTO } from '../dtos/createWeather.dto';
+import { auth } from '../middlewares/auth';
 
 const router = Router();
 
@@ -95,7 +96,7 @@ router.get('/:id', async (req: Request, res: Response, next: NextFunction) => {
  *       201:
  *         description: Created weather record
  */
-router.post('/', async (req: Request, res: Response, next: NextFunction) => {
+router.post('/', auth , async (req: Request, res: Response, next: NextFunction) => {
   try {
     // Validate request body using DTO
     const dto = plainToClass(CreateWeatherDTO, req.body);
@@ -137,7 +138,7 @@ router.post('/', async (req: Request, res: Response, next: NextFunction) => {
  *       200:
  *         description: Updated weather object
  */
-router.put('/:id', async (req: Request, res: Response, next: NextFunction) => {
+router.put('/:id', auth , async (req: Request, res: Response, next: NextFunction) => {
   try {
     const updated = await weatherService.updateWeather(req.params.id, req.body);
     if (!updated) return res.status(404).json({ message: 'Not found' });
@@ -162,7 +163,7 @@ router.put('/:id', async (req: Request, res: Response, next: NextFunction) => {
  *       200:
  *         description: Success message
  */
-router.delete('/:id', async (req: Request, res: Response, next: NextFunction) => {
+router.delete('/:id', auth , async (req: Request, res: Response, next: NextFunction) => {
   try {
     await weatherService.deleteWeather(req.params.id);
     res.json({ message: 'Deleted' });
