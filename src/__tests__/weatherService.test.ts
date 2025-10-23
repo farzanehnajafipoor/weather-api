@@ -1,5 +1,5 @@
 import { AppDataSource } from "../data-source";
-import { Weather } from "../entities/Weather";
+import { Weather } from "../entities/weather.entity";
 import * as weatherService from "../services/weatherService";
 import { fetchCurrentWeather } from "../services/openWeatherClient";
 

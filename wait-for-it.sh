@@ -1,8 +1,3 @@
-#!/usr/bin/env bash
-#   Use this script to test if a given TCP host/port are available
-#   Example:
-#     ./wait-for-it.sh localhost:5432 -- echo "Postgres is up"
-
 set -e
 
 TIMEOUT=15
@@ -66,5 +61,4 @@ do
   sleep 1
 done
 
-# Execute the passed command
 exec "$@"

@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { WeatherController } from '../controllers/weather.controller';
-import { auth } from '../middlewares/auth';
+import { auth } from '../middlewares/auth.middleware';
 
 const router = Router();
 

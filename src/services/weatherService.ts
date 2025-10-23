@@ -1,5 +1,5 @@
 import { AppDataSource } from '../data-source';
-import { Weather } from '../entities/Weather';
+import { Weather } from '../entities/weather.entity';
 import { fetchCurrentWeather } from './openWeatherClient';
 import { Repository } from 'typeorm';
 
@@ -7,18 +7,6 @@ const repo = () => AppDataSource.getRepository(Weather);
 
 export async function createWeatherFromAPI(cityName: string, country?: string) {
   const countryCode = country || '';
-
-  // Check if a weather record already exists
-  const existing = await repo().findOne({
-    where: { cityName, country: countryCode },
-    order: { fetchedAt: 'DESC' }, // get the latest if multiple
-  });
-
-  if (existing) {
-    // Return existing record to avoid duplicate
-    return existing;
-  }
-
   // Fetch from OpenWeatherMap
   const raw = await fetchCurrentWeather(cityName, country);
 

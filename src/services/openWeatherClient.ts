@@ -15,7 +15,6 @@ export async function fetchCurrentWeather(cityName: string, country?: string) {
   const cacheKey = `weather:${q.toLowerCase()}`;
   const CACHE_TTL = 300; // 5 minutes
 
-  // Use cachedFetch to wrap the API request
   return cachedFetch(cacheKey, CACHE_TTL, async () => {
     const url = `https://api.openweathermap.org/data/2.5/weather`;
     const res = await axios.get(url, {

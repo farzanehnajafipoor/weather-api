@@ -1,4 +1,3 @@
-// src/__tests__/weatherController.test.ts
 import { Request, Response, NextFunction } from "express";
 import { WeatherController } from "../controllers/weather.controller";
 import * as weatherService from "../services/weatherService";

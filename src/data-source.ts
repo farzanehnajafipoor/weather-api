@@ -1,7 +1,7 @@
 import 'reflect-metadata';
 import { DataSource } from 'typeorm';
-import { Weather } from './entities/Weather';
-import { User } from './entities/User';
+import { Weather } from './entities/weather.entity';
+import { User } from './entities/user.entity';
 import { config } from './config';
 
 export const AppDataSource = new DataSource({

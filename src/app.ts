@@ -4,7 +4,7 @@ import swaggerUi from 'swagger-ui-express';
 import swaggerJsdoc from 'swagger-jsdoc';
 import weatherRouter from './routes/weather.routes';
 import authRouter from './routes/auth.routes';
-import { errorHandler, notFound } from './middlewares/errorHandlers';
+import { errorHandler, notFound } from './middlewares/error-handlers.middleware';
 
 const app = express();
 
